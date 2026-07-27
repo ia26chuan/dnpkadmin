@@ -1,0 +1,89 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "fudo-developer",
+  "instructions": ["AGENTS.md", "PROJECT_STATUS.md"],
+  "references": {
+    "project-status": {
+      "path": "./PROJECT_STATUS.md",
+      "description": "Estado actual del proyecto Fudo Clone, incluye módulos, estructura y tareas pendientes"
+    },
+    "requirements": {
+      "path": "./info.txt",
+      "description": "Requisitos originales del proyecto según el usuario"
+    }
+  },
+  "agent": {
+    "fudo-developer": {
+      "description": "Desarrollador principal del clon de Fudo. Experto en React, TypeScript, Prisma, Express y diseño de sistemas POS para restaurantes.",
+      "mode": "primary",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    },
+    "fudo-reviewer": {
+      "description": "Revisor de código enfocado en UX, métricas, reportes y facilidad de uso del sistema POS.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "deny",
+        "bash": "ask"
+      }
+    },
+    "fudo-database": {
+      "description": "Especialista en schemas de Prisma, migraciones y optimización de base de datos PostgreSQL.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    },
+    "fudo-frontend": {
+      "description": "Experto en React, Tailwind CSS, componentes UI, gráficos con Recharts y experiencia de usuario.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    },
+    "fudo-api": {
+      "description": "Especialista en Express, TypeScript, controladores, rutas y lógica de negocio del backend.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    }
+  },
+  "command": {
+    "fudo-dev": {
+      "description": "Inicia el servidor de desarrollo del proyecto Fudo",
+      "template": "Ejecuta npm run dev en el directorio del proyecto para iniciar el frontend y backend en modo desarrollo."
+    },
+    "fudo-db": {
+      "description": "Ejecuta migraciones de base de datos de Prisma",
+      "template": "Ejecuta npx prisma generate && npx prisma db push para actualizar el schema de la base de datos."
+    },
+    "fudo-seed": {
+      "description": "Carga datos de prueba en la base de datos",
+      "template": "Ejecuta npm run seed para cargar productos, usuarios y datos iniciales de prueba."
+    },
+    "fudo-status": {
+      "description": "Muestra el estado actual del proyecto",
+      "template": "Lee el archivo PROJECT_STATUS.md y muestra un resumen de los módulos implementados y tareas pendientes."
+    }
+  },
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "npm *": "allow",
+      "npx prisma *": "allow",
+      "git *": "allow",
+      "*": "ask"
+    }
+  }
+}

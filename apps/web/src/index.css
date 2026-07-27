@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+  
+  .dark body {
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background-color: #171717;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-stone-300 rounded-full;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #404040;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-stone-400;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #525252;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-cubo-orange text-white hover:bg-mustard-600 focus:ring-cubo-orange shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-stone-100 text-stone-900 hover:bg-stone-200 focus:ring-stone-500 border border-stone-200;
+  }
+  .dark .btn-secondary {
+    background-color: #262626;
+    color: #f5f5f5;
+    border-color: #404040;
+  }
+  .dark .btn-secondary:hover {
+    background-color: #404040;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-700 focus:ring-green-500;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-stone-100 text-stone-700 focus:ring-stone-500;
+  }
+  .dark .btn-ghost {
+    color: #d4d4d4;
+  }
+  .dark .btn-ghost:hover {
+    background-color: #262626;
+  }
+
+  .input {
+    @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-sm placeholder:text-stone-400 focus:border-cubo-orange focus:outline-none focus:ring-1 focus:ring-cubo-orange;
+  }
+  .dark .input {
+    border-color: #404040;
+    background-color: #171717;
+    color: #f5f5f5;
+  }
+  .dark .input::placeholder {
+    color: #737373;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-stone-700 mb-1;
+  }
+  .dark .label {
+    color: #d4d4d4;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-stone-200 p-6;
+  }
+  .dark .card {
+    background-color: #171717;
+    border-color: #262626;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  .dark .badge-success {
+    background-color: rgba(20, 83, 45, 0.3);
+    color: #4ade80;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  .dark .badge-warning {
+    background-color: rgba(113, 63, 18, 0.3);
+    color: #facc15;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+  .dark .badge-danger {
+    background-color: rgba(127, 29, 29, 0.3);
+    color: #f87171;
+  }
+
+  .badge-info {
+    @apply bg-blue-100 text-blue-800;
+  }
+  .dark .badge-info {
+    background-color: rgba(30, 64, 175, 0.3);
+    color: #60a5fa;
+  }
+
+  .badge-primary {
+    @apply bg-mustard-100 text-mustard-800;
+  }
+  .dark .badge-primary {
+    background-color: rgba(61, 46, 16, 0.3);
+    color: #eecb4a;
+  }
+
+  /* Table styles */
+  .table-container {
+    @apply overflow-x-auto rounded-xl border border-stone-200;
+  }
+  .dark .table-container {
+    border-color: #262626;
+  }
+  
+  .table {
+    @apply min-w-full divide-y divide-stone-200;
+  }
+  .dark .table {
+    border-color: #262626;
+  }
+  
+  .table th {
+    @apply px-4 py-3 text-left text-xs font-medium text-stone-500 uppercase tracking-wider bg-stone-50;
+  }
+  .dark .table th {
+    color: #a3a3a3;
+    background-color: #171717;
+  }
+  
+  .table td {
+    @apply px-4 py-3 text-sm text-stone-900 bg-white;
+  }
+  .dark .table td {
+    color: #e5e5e5;
+    background-color: #171717;
+  }
+  
+  .table tbody tr {
+    @apply hover:bg-stone-50 transition-colors;
+  }
+  .dark .table tbody tr:hover {
+    background-color: rgba(38, 38, 38, 0.5);
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+  
+  .modal-content {
+    @apply bg-white rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-stone-200;
+  }
+  .dark .modal-content {
+    background-color: #171717;
+    border-color: #262626;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply bg-white rounded-xl border border-stone-200 p-5;
+  }
+  .dark .stat-card {
+    background-color: #171717;
+    border-color: #262626;
+  }
+}
