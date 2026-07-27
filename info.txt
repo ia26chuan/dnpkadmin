@@ -1,0 +1,25 @@
+revisar app FUDO
+https://fu.do/es-ar/funcionalidades/
+
+url: https://app-v2.fu.do/login/
+user: admin@iachuan
+pass: Lisis129Furor
+
+url: https://localhost:5174
+user: admin@restaurante.com
+pass: admin123 / 1234
+
+--------------------------------
+
+GITHUB
+
+user: ia26chuan
+repo: https://github.com/ia26chuan/dnpkadmin
+
+
+--------------------------------
+
+1. ya revisaste la info de app FUDO: https://fu.do/es-ar/funcionalidades/
+2. te paso la info para que puedas loguearte a la demo: url: https://app-v2.fu.do/login/ , user: admin@iachuan , pass: Lisis129Furor
+3. revisa todo, sobre todo la parte de administracion, balances, resumenes, analytic, resumen, pagos, proovedores, empleados/usuario y comparalo con el projecto CUBO
+4. si tiene mejoras o tiene partes que son mejores, mas faciles, mas completas, crea una lista para revisar si vale la pena implementarlas en CUBO

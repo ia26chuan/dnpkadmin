@@ -72,7 +72,7 @@ export default function Tasks() {
   });
 
   useEffect(() => {
-    const socket = io(window.location.origin, { path: '/socket.io' });
+    const socket = io(import.meta.env.VITE_API_URL || window.location.origin, { path: '/socket.io' });
     socket.emit('join:tasks', business?.id);
     socket.on('task:updated', () => {
       queryClient.invalidateQueries({ queryKey: ['my-tasks'] });

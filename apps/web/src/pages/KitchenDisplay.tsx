@@ -10,7 +10,7 @@ export default function KitchenDisplay() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    const socket = io(window.location.origin, { path: '/socket.io' });
+    const socket = io(import.meta.env.VITE_API_URL || window.location.origin, { path: '/socket.io' });
     socket.on('new:sale', () => {
       toast('¡Nuevo pedido!', { icon: '🔔' });
       queryClient.invalidateQueries({ queryKey: ['kitchen'] });
